@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Location</title>
+</head>
+<body>
+<button onclick="find()">Where am I?</button>
+<p id="out"></p>
+<script>
+const out = document.getElementById("out");
+
+function find() {
+  navigator.geolocation.getCurrentPosition(
+    p => {
+      const c = p.coords;
+      out.textContent = `${c.latitude}, ${c.longitude}`;
+    },
+    e => {
+      out.textContent = e.message;
+    }
+  );
+}
+</script>
+</body>
+</html>
